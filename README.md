@@ -2,12 +2,6 @@
 
 A versatile toolkit for managing microcontrollers, specifically tailored for ESP-based devices, using `esptool` and `pio` (PlatformIO).
 
-## Features
-- **Detect**: Automatically detects connected devices and prints their information.
-- **Info**: Retrieves detailed hardware information (Flash ID, MAC address).
-- **Erase**: Erases the flash on the microcontroller completely.
-- **Test**: Basic connectivity test reading the chip ID to ensure the device is responsive.
-
 ## Requirements
 - Python 3
 - PlatformIO (`pio`)
@@ -18,35 +12,54 @@ Install dependencies using:
 pip install -r requirements.txt
 ```
 
-## Usage
-Make the script executable:
+## How to Run
+
+1. **Navigate to the Project**
+Whenever you open a new terminal, you'll need to go to the directory where the toolkit is saved:
 ```bash
-chmod +x mcu_toolkit.py
+cd ~/Documents/scripts/mcu_toolkit
 ```
 
-Run the script:
-```bash
-./mcu_toolkit.py <action> [--port PORT]
-```
+2. **Run the Script**
+The script has four main actions. It will usually auto-detect your connected device (like an ESP8266 on `/dev/ttyUSB0`), but you can also manually specify a port using `-p /dev/ttyUSB0` if you have multiple devices connected.
 
-### Actions:
-- `detect`: List connected devices via PlatformIO and try auto-detecting via esptool.
-- `info`: Get detailed information about a connected ESP device.
-- `erase`: Erase the flash memory of the ESP device.
-- `test`: Perform a basic connectivity test.
+Here are the commands you can run:
 
-### Examples:
-Detect connected devices:
+**Detect Devices**
+Scans all connected ports and identifies ESP devices automatically.
 ```bash
 ./mcu_toolkit.py detect
 ```
 
-Erase flash on auto-detected port:
+**Get Device Info**
+Gathers specific device information, including the chip type, features, crystal frequency, MAC address, and flash size.
+```bash
+./mcu_toolkit.py info
+```
+
+**Test Connectivity**
+Runs a quick check to see if the device is responsive (it essentially asks the chip for its ID).
+```bash
+./mcu_toolkit.py test
+```
+
+**Erase Flash Memory**
+**Warning:** This will completely wipe everything off the microcontroller! It is very useful if your device is stuck in a boot loop or you want to start completely fresh.
 ```bash
 ./mcu_toolkit.py erase
 ```
 
-Get info on a specific port:
+## How to Manage (GitHub)
+
+If you ever want to change the Python script in the future and save the updates to GitHub, you just run these commands from inside the project directory:
+
 ```bash
-./mcu_toolkit.py info -p /dev/ttyUSB0
+# Add all your changes
+git add .
+
+# Commit them with a message explaining what you did
+git commit -m "Updated the script to do X"
+
+# Push the updates to GitHub
+git push origin master
 ```
